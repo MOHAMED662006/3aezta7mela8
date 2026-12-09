@@ -1,0 +1,23 @@
+{
+  "name": "3aez-ta7mela",
+  "version": "1.0.0",
+  "description": "عايز تحميله — منصة تربط أصحاب الشحنات بسائقي النقل العائدين بدون حمولة",
+  "main": "backend/server.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "migrate": "node backend/database/migrate.js",
+    "seed": "node backend/database/seed.js",
+    "test": "node --test \"backend/tests/*.test.js\"",
+    "test:e2e": "node backend/tests/e2e-smoke.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

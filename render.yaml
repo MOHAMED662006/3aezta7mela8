@@ -1,0 +1,26 @@
+# نشر على Render.com (Blueprint). ضع DATABASE_URL (Supabase) وبيانات المدير من لوحة Render.
+services:
+  - type: web
+    name: 3aez-ta7mela
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node backend/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: PG_SSL
+        value: "true"
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
